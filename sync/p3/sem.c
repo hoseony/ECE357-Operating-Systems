@@ -40,7 +40,8 @@ void sem_wait(struct sem *s) {
         spin_unlock(&s->lock);
         // sigusr1 is unmasked here + sleep
         sigsuspend(&old_mask);
-        // get the lock [woke up from sem_inc -> (s->count > 0)]
+        // woken up by SIGUSR1, relock 
+        // (since another waiting process may have taken it)
         spin_lock(&s->lock);
     }
     s->count--;
