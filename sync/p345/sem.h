@@ -9,6 +9,8 @@ struct sem {
     volatile char lock;    // lock protecting semaphore
     int count;             // semaphore value
     pid_t waiting[N_PROC]; // pid of waiting processes
+    int sleeps[N_PROC];
+    int wakes[N_PROC];
 };
 
 extern int my_procnum;

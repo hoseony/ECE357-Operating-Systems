@@ -37,12 +37,17 @@ void sem_wait(struct sem *s) {
     spin_lock(&s->lock);
     while (s->count == 0) {
         s->waiting[my_procnum] = getpid();
+
         spin_unlock(&s->lock);
+        s->sleeps[my_procnum]++;
+
         // sigusr1 is unmasked here + sleep
         sigsuspend(&old_mask);
+
         // woken up by SIGUSR1, relock 
         // (since another waiting process may have taken it)
         spin_lock(&s->lock);
+        s->wakes[my_procnum]++;
     }
     s->count--;
     s->waiting[my_procnum] = 0;
