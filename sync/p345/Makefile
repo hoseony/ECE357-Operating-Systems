@@ -1,4 +1,4 @@
-all: nolock lock
+all: nolock lock shellgame
 
 nolock:
 	gcc tas64.S spinlock.c spinlocktest.c -o nolock
